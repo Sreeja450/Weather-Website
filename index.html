@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic Weather App</title>
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="default">
+    <canvas id="weatherCanvas" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;"></canvas>
+
+    <div class="container">
+        <h1>Weather App</h1>
+        <div class="search-box">
+            <input type="text" id="city" placeholder="Enter City Name" aria-label="City Name">
+            <button id="getweather" aria-label="Get Weather">Get Weather</button>
+            <button id="getLocation" aria-label="Get Current Location" title="Get Current Location" style="background: linear-gradient(135deg, #00c6ff, #0072ff); border: none; border-radius: 10px; padding: 10px 14px; color: #fff; cursor: pointer; font-weight: 600; box-shadow: 0 0 10px #00c6ff, 0 0 20px #0072ff; margin-left: 4px;">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+            <button id="csvFileBtn" class="file-btn" style="background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; border: none; border-radius: 10px; padding: 10px 14px; font-weight: 600; box-shadow: 0 0 10px #00c6ff, 0 0 20px #0072ff; margin-left: 8px; cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-file-arrow-up"></i> Upload CSV
+            </button>
+            <input type="file" id="csvFile" accept=".csv" style="display:none;">
+        </div>
+
+        <div class="weather-card hidden" id="weatherCard">
+            <div class="weather-data-box">
+                <div class="weather-main-row">
+                    <div class="weather-icon-temp">
+                        <i id="weatherIcon" class="fa-solid fa-cloud fa-4x"></i>
+                        <div class="weather-temp-block">
+                            <span id="temperature" class="main-temp"></span>
+                            <span id="feelsLike" class="feels-like"></span>
+                        </div>
+                    </div>
+                    <div class="weather-desc-block">
+                        <div class="weather-title-row">
+                            <span id="description" class="main-desc"></span>
+                            <span id="cityName" class="main-city"></span>
+                            <span id="country" class="main-country"></span>
+                        </div>
+                        <div class="weather-summary" id="weatherSummary"></div>
+                    </div>
+                </div>
+                <div class="weather-data-row">
+                    <div class="weather-data-item"><i class="fa-solid fa-leaf"></i> Air Quality: <span id="airQuality">
+                        </span>
+                    </div>
+                    <div class="weather-data-item"><i class="fa-solid fa-wind"></i> Wind: <span id="wind"></span>
+                    </div>
+                    <div class="weather-data-item"><i class="fa-solid fa-droplet"></i> Humidity: <span id="humidity">
+                        </span>
+                    </div>
+                    <div class="weather-data-item"><i class="fa-solid fa-eye"></i> Visibility: <span id="visibility">
+                        </span>
+                    </div>
+                    <div class="weather-data-item"><i class="fa-solid fa-gauge"></i> Pressure: <span id="pressure">
+                        </span>
+                    </div>
+                    <div class="weather-data-item"><i class="fa-solid fa-temperature-low"></i> Dew Point: <span id="dewPoint"></span></div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="weatherCardsContainer"></div>
+    </div>
+
+    <script src="./index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</body>
+
+</html>
